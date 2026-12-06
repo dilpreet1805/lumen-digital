@@ -1,6 +1,6 @@
 const corsHeaders = {
     'Access-Control-Allow-Origin':process.env.PLUGIN_ORIGIN ?? '',
-    'Access-Control-Allow-Method': 'POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
 };
 
@@ -61,5 +61,9 @@ export async function POST(request: Request) {
         );
     } catch(error) {
         console.error('Could not parse the AI reply:', error);
+        return Response.json(
+            { error: 'The AI returned an unexpected format.' },
+            { status: 502, headers: corsHeaders },
+        );
     }
 }
