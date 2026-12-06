@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <SiteHeader />
         {children}
+        <SiteFooter />
         {isEnabled && (
           <div className="fixed bottom-4 right-4 z-50 rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-slate-900 shadow-lg">
             Draft mode · <a href="/api/draft/disable" className="underline">Exit</a>

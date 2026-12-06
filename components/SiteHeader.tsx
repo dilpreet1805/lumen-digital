@@ -43,6 +43,9 @@ export default function SiteHeader() {
             <Link href="/blog" className={transparent ? 'hover:text-white' : 'hover:text-slate-900'}>
               Blog
             </Link>
+            <Link href="/contact" className={transparent ? 'hover:text-white' : 'hover:text-slate-900'}>
+              Contact
+            </Link>
           </div>
         </nav>
       </header>
