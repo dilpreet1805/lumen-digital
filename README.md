@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lumen Digital Studio: Next.js + DatoCMS + AI
 
-## Getting Started
+A demo agency website built with **Next.js 16** and **DatoCMS**, plus a custom **AI SEO Assistant** plugin that writes SEO metadata inside the DatoCMS editor using Claude.
 
-First, run the development server:
+**Live site:** https://lumen-digital-gamma.vercel.app
+**Plugin repo:** https://github.com/dilpreet1805/ai-seo-plugin
+
+## Features
+
+- **Page builder:** the homepage is built from DatoCMS blocks (Hero, Feature Grid, CTA) that editors can add, remove and reorder.
+- **Blog:** list and detail pages with responsive images from DatoCMS's image CDN and Structured Text rendering.
+- **SEO from the CMS:** each post's `<title>`, description and social tags come from DatoCMS (`_seoMetaTags` + `generateMetadata`).
+- **Static generation:** blog posts are pre-built with `generateStaticParams`.
+- **Draft Mode:** editors preview unpublished content on the real site through a secret-protected route.
+- **Instant updates:** a DatoCMS webhook calls `/api/revalidate` on publish, so cached pages refresh without a redeploy.
+- **AI SEO Assistant plugin:** a custom sidebar panel in DatoCMS that generates an SEO title (≤ 60 chars) and description (≤ 155 chars) from the post content.
+
+## Architecture
+
+- **DatoCMS:** content models, blocks, media and the private AI SEO plugin.
+- **Next.js on Vercel:** Server Components fetch content via the GraphQL Content Delivery API with a read-only token.
+- **API routes (backend):**
+  - `/api/generate-seo`: validates input, calls Claude Haiku, enforces length limits, CORS restricted to the plugin's origin.
+  - `/api/draft` and `/api/draft/disable`: Draft Mode on/off.
+  - `/api/revalidate`: secret-protected webhook that refreshes the cache.
+- **Plugin:** React + `datocms-plugin-sdk` + `datocms-react-ui`, deployed separately on Vercel.
+
+The AI key never reaches the browser: the plugin calls this app's API route, and only the server holds the key.
+
+## Tech stack
+
+Next.js 16 (App Router) · React · TypeScript · Tailwind CSS · DatoCMS (GraphQL) · react-datocms · Claude API · Vercel
+
+## Run locally
+
+1. `npm install`
+2. Create `.env.local` in the project root:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+DATOCMS_API_TOKEN=your-read-only-token
+DRAFT_SECRET=any-random-string
+REVALIDATE_SECRET=any-random-string
+ANTHROPIC_API_KEY=your-claude-key
+PLUGIN_ORIGIN=http://localhost:5173
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. `npm run dev` and open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Next steps
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Authentication between the plugin and the API, plus rate limiting
+- AI-generated image alt text using the same plugin pattern
+- Generated TypeScript types from the GraphQL schema
