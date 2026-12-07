@@ -21,7 +21,7 @@ export default function SiteHeader() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
           transparent ? 'border-transparent bg-transparent' : 'border-slate-200 bg-white/95 backdrop-blur'
         }`}
       >
@@ -49,9 +49,6 @@ export default function SiteHeader() {
           </div>
         </nav>
       </header>
-
-      {/* On other pages, push content down so it doesn't hide under the fixed header */}
-      {!isHome && <div className="h-[69px]" aria-hidden="true" />}
     </>
   );
 }

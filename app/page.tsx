@@ -43,7 +43,7 @@ export default async function Home() {
   );
 
   return(
-    <main>
+    <main className="-mt-[69px]">
       {homePage.sections.map((section) => (
         <SectionRenderer key={section.id} section={section} /> 
       ))}
